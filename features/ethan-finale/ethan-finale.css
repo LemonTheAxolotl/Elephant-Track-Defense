@@ -1,0 +1,11 @@
+.ethan-stage{position:absolute;inset:0;z-index:20;background:linear-gradient(#193645,#0b1a23);overflow:hidden}
+.ethan-stage canvas{pointer-events:none;z-index:3}
+.ethan-stage[data-outdoors=true]{background:linear-gradient(#9db9c9,#c7deea,#779aaa)}
+.ethan-stage[data-outdoors=true] .ice-lab-wall,.ethan-stage[data-outdoors=true] .ice-lab-light{display:none}
+.ethan-scene>:is(.cutscene-camera,.base-rib,.finale-kicker,#finaleCutsceneTitle,.finale-speech,.finale-orb-assembly,.fusion-core,.cutscene-boss,.finale-caption){visibility:hidden}
+.ethan-scene .cutscene-menu,.ethan-scene .cutscene-pause-button{z-index:101}
+.ethan-dialogue{position:absolute;z-index:4;transform:translate(-50%,-100%);width:max-content;max-width:min(215px,36%);padding:7px 9px;border:1px solid #a3dce8;border-radius:8px;background:#0d222cf5;color:#effcff;font:700 clamp(9px,1.4vw,14px)/1.35 Inter,sans-serif}
+.ethan-dialogue:after{content:'';position:absolute;top:100%;left:50%;border:6px solid transparent;border-top-color:#a3dce8;transform:translateX(-50%)}
+.finale-scene #ethanReveal{position:absolute;z-index:4;inset:auto 0 12%;color:#ecfaff;font:800 clamp(26px,6vw,62px) Barlow Condensed,Inter,sans-serif;text-shadow:0 3px 8px #061018;letter-spacing:.18em}
+.ethan-portrait{display:block;width:100%;height:100%;pointer-events:none}
+.orb-preview:has(.ethan-portrait){position:relative;border:0;border-radius:0;background:none;box-shadow:none}
