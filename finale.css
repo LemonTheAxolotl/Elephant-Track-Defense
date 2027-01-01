@@ -1,0 +1,24 @@
+.finale-cutscene{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px;background:#01070bed;backdrop-filter:blur(10px)}
+.finale-scene{position:relative;width:min(980px,96vw);height:min(620px,92vh);overflow:hidden;border:1px solid #8fa7b2;background:radial-gradient(circle at 50% 48%,#283b45 0,#101c23 35%,#050a0e 76%);box-shadow:0 35px 110px #000,0 0 45px #91dcff22 inset;color:#eefbff;text-align:center}
+.finale-scene:before,.finale-scene:after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#1c2a30 0 45px,#6f8188 46px 49px,#111b20 50px 86px);border-block:1px solid #70838a}.finale-scene:before{top:68px}.finale-scene:after{bottom:64px}
+.base-rib{position:absolute;top:0;bottom:0;width:86px;background:repeating-linear-gradient(180deg,#18262c 0 52px,#859399 53px 56px,#0b1418 57px 104px);opacity:.78}.base-rib-left{left:0;clip-path:polygon(0 0,100% 7%,58% 50%,100% 93%,0 100%)}.base-rib-right{right:0;clip-path:polygon(100% 0,0 7%,42% 50%,0 93%,100% 100%)}
+.finale-kicker{position:relative;z-index:2;margin:27px 0 3px;color:#6fdff4;font:800 10px Inter;letter-spacing:2px}.finale-scene h2{position:relative;z-index:2;margin:0;font:900 30px Barlow Condensed;letter-spacing:2px}
+.finale-speech{position:absolute;z-index:8;left:50%;top:103px;transform:translateX(-50%);min-width:min(500px,72vw);padding:12px 20px;border:1px solid #dff8ff;background:#eefbff;color:#14242b;font:800 14px Inter;border-radius:12px;box-shadow:0 8px 24px #0008}
+.finale-speech:after{content:"";position:absolute;left:60%;bottom:-11px;border:11px solid transparent;border-top-color:#eefbff;border-bottom:0}
+.finale-orb-assembly{position:absolute;z-index:4;inset:0}
+.cutscene-boss{position:absolute;z-index:7;left:50%;opacity:0}
+.finale-caption{position:absolute;z-index:8;left:12%;right:12%;bottom:76px;margin:0;color:#bfd0d5;font:700 12px/1.5 Inter;letter-spacing:.3px}.skip-finale{position:absolute;z-index:10;right:18px;bottom:18px;padding:10px 14px;border:1px solid #7fa1ac;background:#071218d9;color:#dff8ff;font:800 10px Inter;letter-spacing:1px;cursor:pointer}
+.finale-scene.fusion .finale-speech,.finale-scene.reveal .finale-speech{visibility:hidden}
+.boss-health-hud{position:fixed;z-index:90;left:50%;top:76px;transform:translateX(-50%);width:min(460px,calc(100vw - 28px));height:auto;min-height:0;margin:0;padding:7px 12px;overflow:visible;border:1px solid #dcecf1;background:#081117e8;box-shadow:0 7px 20px #0008,0 0 14px #b877ff44;text-align:center;color:#fff;pointer-events:none}.boss-health-hud small,.boss-health-hud strong,.boss-health-hud b{display:block}.boss-health-hud small{color:#c793ff;font:800 8px Inter;letter-spacing:2px}.boss-health-hud strong{margin:2px 0 5px;font:900 17px Barlow Condensed;letter-spacing:1.35px}.boss-health-hud>div{height:10px;border:1px solid #d9eef4;background:#151a22}.boss-health-hud>div span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff3f69,#ffca46,#5ff0c7,#5eb6ff,#b978ff);transition:width .15s}.boss-health-hud b{margin-top:4px;font:800 9px Inter}
+.banner #replayFinale{margin-right:8px;border-color:#b77df5;background:#291842;color:#f0dcff}
+@media(max-width:640px){.finale-scene{height:88vh}.boss-health-hud{top:58px;width:calc(100vw - 20px);padding:6px 10px}.finale-caption{left:8%;right:8%}}
+
+.finale-scene:not(.ethan-scene){background:radial-gradient(ellipse at 50% 55%,rgb(127 203 241 / var(--charge,.1)),transparent 45%),linear-gradient(180deg,#071016 0%,#17313e 62%,#294654 62.4%,#10212c 63%,#050f17),#0c1924}
+.finale-scene:not(.ethan-scene) .finale-orb-assembly{background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 3px),#89bbca14 calc(12.5% - 3px) 12.5%) center/100% 36% no-repeat}
+.finale-scene:not(.ethan-scene) .cutscene-tier-orb{position:absolute;transform:translate(-50%,-50%);animation:none;transition:none;filter:drop-shadow(0 6px 4px #020912a6) drop-shadow(0 0 9px color-mix(in srgb,var(--orb) 30%,transparent))}
+.finale-scene:not(.ethan-scene) .cutscene-boss{top:55%;transform:translate(-50%,-50%);transition:none;background:none;box-shadow:none;filter:drop-shadow(0 14px 12px #030809b3)}
+.finale-scene .cutscene-boss canvas{width:100%;height:100%;display:block}
+.finale-scene .finale-caption{bottom:18px;font:700 clamp(11px,1.3vw,16px)/1.3 system-ui;letter-spacing:.035em}
+.finale-scene .finale-kicker{margin-top:19px}
+.finale-scene h2{font:800 clamp(14px,2.2vw,25px)/1.3 system-ui;letter-spacing:.08em}
+@media(max-width:640px){.finale-scene h2{margin:80px auto 0}.finale-scene .finale-kicker{display:none}}

@@ -1,0 +1,64 @@
+/* Dialogue lives in viewport coordinates; story artwork has its own camera. */
+.cutscene-camera{position:absolute;z-index:10;inset:0;width:100%;height:100%;transform-origin:0 0}
+.ice-opening-background{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
+.ice-opening-scene>.ice-outdoor-test{z-index:0;transition:none}
+/* Scene ownership beats child-level restoration, including display:contents pods. */
+.ice-opening-scene:not([data-location=laboratory]) [data-cutscene-scene=laboratory]{display:none!important}
+/* Cover the incoming shot until its artwork is ready. */
+.ice-opening-scene[data-render-pending=true]:after{opacity:1;transition:none}
+.ice-opening-scene .ice-scientist-speech,.finale-scene .finale-speech{
+  position:absolute;box-sizing:border-box;min-width:0;max-width:calc(100% - 28px);
+  margin:0;right:auto;bottom:auto;transform:none;animation:none;
+  border-radius:15px;text-align:left;overflow-wrap:break-word;
+  transition:opacity .2s ease;z-index:95;
+}
+.ice-opening-scene .ice-scientist-speech:before,.finale-scene .finale-speech:after{
+  content:'';display:block;position:absolute;left:var(--speech-tail-x);right:auto;
+  top:100%;bottom:auto;width:0;height:0;transform:translateX(-50%);
+  border:12px solid transparent;border-bottom:0;border-top-color:#d9f6fb;
+}
+.ice-opening-scene .ice-scientist-speech[data-speech-placement=below]:before,
+.finale-scene .finale-speech[data-speech-placement=below]:after{
+  top:auto;bottom:100%;left:var(--speech-tail-x);right:auto;
+  border:12px solid transparent;border-top:0;border-bottom-color:#d9f6fb;
+}
+.ice-opening-scene .chamber-orb.gameplay-orb-art{background:none!important;border:0!important;box-shadow:none!important}
+.gameplay-orb-art>canvas{display:block;width:100%;height:100%}
+.cutscene-tier-orb.gameplay-orb-art{background:none;border:0;box-shadow:none;border-radius:0}
+.cutscene-tier-orb.gameplay-orb-art:before{display:none}
+.header-menu-toggle{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:0}
+.header-menu-toggle::before,.header-menu-toggle::after{content:none!important;display:none!important}
+@media(max-width:600px){
+  .ice-opening-scene .ice-scientist-speech,.finale-scene .finale-speech{font-size:12px;line-height:1.35;padding:10px 12px}
+}
+
+.ice-opening-scene .ice-base-exterior,.ice-opening-scene .ice-outdoor-test{display:none}
+.ice-opening-scene[data-location=laboratory] .ice-lab-wall,.ethan-stage .ice-lab-wall{
+  background:repeating-linear-gradient(90deg,#06141d 0 4px,#71a0b046 4px 7px,transparent 8px 16.66%),repeating-linear-gradient(0deg,#111f2b 0 4px,#a3dded26 4px 6px,transparent 6px 24%),linear-gradient(#142633,#294857 38%,#0c1c26 80%);
+}
+.ice-opening-scene[data-location=laboratory] .ice-lab-wall:before,.ethan-stage .ice-lab-wall:before{
+  content:"";position:absolute;inset:9% 0 auto;height:5%;border-block:4px solid #0d222b;background:linear-gradient(#577a88,#172e37 33%,#0a1a24 34%,#87a8af 41%,#375260 70%,#132835);box-shadow:0 8px 16px #05131b9c
+}
+.ice-opening-scene[data-location=laboratory] .ice-lab-wall:after{
+  content:"";position:absolute;inset:78% 0 0;background:repeating-linear-gradient(105deg,transparent 0 12%,#a8d0e022 12.2% 12.4%),linear-gradient(#314f60,#102230);border-top:6px solid #071723
+}
+.ice-opening-scene .ice-monitor{box-shadow:0 8px 14px #06182288,inset 0 0 14px #367f9344}
+.ice-opening-scene .ice-monitor>*{display:none}
+.ice-opening-scene .ice-monitor:before{content:"SERUM  /  " attr(data-status);position:absolute;inset:12% 0 auto;text-align:center;color:#aef4f9;font:700 clamp(7px,1vw,12px) monospace}
+.ice-opening-scene .ice-monitor:after{content:"";position:absolute;inset:41% 10% 14%;background:repeating-linear-gradient(90deg,#71dcdc 0 7%,transparent 7% 11%);clip-path:polygon(0 67%,15% 44%,32% 58%,45% 9%,64% 38%,74% 27%,100% 4%,100% 100%,0 100%)}
+.ice-opening-scene[data-result=FAILED] .ice-monitor:after{background:#ff8c78;clip-path:polygon(0 33%,30% 5%,56% 61%,100% 92%,100% 100%,0 100%)}
+.ice-opening-scene[data-result=STABLE] .ice-monitor:after{background:#7cefc2;clip-path:polygon(0 65%,12% 10%,25% 43%,100% 43%,100% 100%,0 100%)}
+.ice-opening-scene .ice-chamber:before{content:"";position:absolute;inset:10% auto 17% 9%;width:12%;border-radius:100%;background:linear-gradient(#cdf8ff5c,transparent);pointer-events:none}
+.ice-opening-scene .ice-chamber>i{background:linear-gradient(90deg,#1d3747,#84a4ad 28%,#465d6a 75%,#152b39);border-top:3px solid #a7cbd6;box-shadow:0 5px 9px #02121a75}
+.ice-opening-scene .ice-injection-table,.ice-opening-scene .ice-refinement-table{box-shadow:0 8px 0 #213843,0 19px 20px #08172285,inset 0 3px 0 #d8f6fc77}
+.ice-opening-scene .ice-scientist-speech,.finale-scene .finale-speech{transition:none;font-family:system-ui,sans-serif}
+
+.ice-opening-scene .ice-monitor:after{width:auto;height:auto}
+.ice-opening-scene[data-location=elephant-base]{background:linear-gradient(#102933 0 47%,#1d3b46 65%)}
+@media(max-width:600px){
+ .ice-opening-scene .ice-scientist-speech{max-width:72%;padding:8px 10px}
+ .ice-opening-scene .ice-monitor:before{font-size:7px}
+}
+
+.ice-opening-scene .ice-chambers .ice-chamber strong{top:18%;bottom:auto;left:2%;right:2%;width:96%;font:700 clamp(6px,.9vw,11px)/1.2 system-ui;white-space:normal}
+.ice-opening-scene[data-phase^=refinement] .ice-injection-table,.ice-opening-scene[data-phase=formula-refinement] .ice-injection-table,.ice-opening-scene[data-phase=final-refinement] .ice-injection-table{display:none}
